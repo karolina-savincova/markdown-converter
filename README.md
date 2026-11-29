@@ -1,3 +1,3 @@
 # Markdown converter
 
-TypeScript script that converts Mawkdown file to HTML
+TypeScript script that converts Markdown file to HTML
