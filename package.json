@@ -10,8 +10,8 @@
     "typescript"
   ],
   "scripts": {
-    "dev": "node --watch src/index.ts",
-    "start": "node src/index.ts",
+    "dev": "node --watch --env-file=.env src/index.ts",
+    "start": "node  --env-file=.env src/index.ts",
     "compile:check": "npx tsc --noEmit",
     "format:check": "npx prettier --check .",
     "format:fix": "npx prettier --write .",
