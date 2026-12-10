@@ -1,5 +1,5 @@
 import { expect, test, describe, vi, afterAll } from 'vitest';
-import { markdownConverter } from '../src/markdown-converter';
+import { markdownConverter } from '../src/markdown-converter.ts';
 
 describe('markdownConverter', () => {
   const consoleMock = vi.spyOn(console, 'log');
