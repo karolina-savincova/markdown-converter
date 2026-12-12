@@ -11,7 +11,7 @@ import {
  * Validates the input file name, reads and converts its text content, and saves the converted output to the file.
  *
  * @param {string} fileRelativePath - Relative path to the Markdown file. Must contain only alphanumeric characters,
- *   dots (`.`), slashes (`/`), and dashes (`-`), and end with `.md` (case-insensitive).
+ *   dots (`.`), slashes (`/`), and dashes (`-`), and end with `.md` (case-insensitive). The length must be max 100 characters.
  * @throws {Error} If the file name is missing, or invalid.
  */
 export function markdownConverter(fileRelativePath: string | undefined): void {
@@ -21,8 +21,8 @@ export function markdownConverter(fileRelativePath: string | undefined): void {
     throw new Error('Missing MARKDOWN_FILE value in .env file');
   }
 
-  if (!pattern.test(fileRelativePath)) {
-    throw new Error('Invalid name');
+  if (fileRelativePath.length > 100 || !pattern.test(fileRelativePath)) {
+    throw new Error('Invalid value');
   }
 
   const fileRelativePathData = fileReader(fileRelativePath);

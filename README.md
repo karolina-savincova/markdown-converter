@@ -14,7 +14,7 @@ TypeScript script that converts a Markdown file to HTML.
 
 1. Name a Markdown file using only alphanumeric characters and dashes (`-`), with a `.md` or `.MD` extension.
 2. Place the file in `src/` alongside `src/index.ts`.
-3. In the `.env` file at the project root, set `MARKDOWN_FILE` to the file's relative path.
+3. In the `.env` file at the project root, set `MARKDOWN_FILE` to the file's relative path. The relative path length must be max 100 characters.
 
 ## Run script
 

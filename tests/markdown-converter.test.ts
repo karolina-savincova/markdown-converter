@@ -65,14 +65,22 @@ describe('markdownConverter', () => {
 
   test('throws error when a file has invalid extension', () => {
     expect(() => markdownConverter('./tests/utils/test.html')).toThrow(
-      'Invalid name'
+      'Invalid value'
     );
   });
 
   test('throws error when a file name is invalid', () => {
     expect(() => markdownConverter('./tests/utils/test_&ß$.md')).toThrow(
-      'Invalid name'
+      'Invalid value'
     );
+  });
+
+  test('throws error when a relative path is too long', () => {
+    expect(() =>
+      markdownConverter(
+        './tests/utils/test-looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong.md'
+      )
+    ).toThrow('Invalid value');
   });
 
   test('throws error when a file name is undefined', () => {
