@@ -1,5 +1,5 @@
 {
-  "name": "markdown-convertor",
+  "name": "markdown-converter",
   "version": "0.0.0",
   "description": "Converts Markdown file to HTML",
   "author": "Karolina Savincova",
@@ -16,8 +16,8 @@
     "format:check": "npx prettier --check .",
     "format:fix": "npx prettier --write .",
     "lint:check": "npx eslint .",
-    "test": "npx vitest run",
-    "test:coverage": "npx vitest run --coverage"
+    "test": "npx vitest run --no-file-parallelism",
+    "test:coverage": "npx vitest run --no-file-parallelism --coverage"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

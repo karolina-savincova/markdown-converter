@@ -2,6 +2,10 @@
 
 TypeScript script that converts a Markdown file to HTML.
 
+## List of markdown elements converting
+
+- headings 1 to 6
+
 ## Prerequisites
 
 - Node.js installed and dependencies installed (`npm install`)
