@@ -44,3 +44,20 @@ export const notConvertedHyperlink = [
       "Does not convert Hyperlink element if it's in the middle of paragraph",
   },
 ];
+
+export const notConvertedStrikethrough = [
+  {
+    input: '~~Strikethrough text~~',
+    output: '~~Strikethrough text~~',
+    description:
+      "Does not convert strikethrough element with '~~' if it's on line alone",
+  },
+  {
+    input:
+      'paragraph ~~This is strikethrough text inside paragraph~~ paragraph',
+    output:
+      'paragraph ~~This is strikethrough text inside paragraph~~ paragraph',
+    description:
+      "Does not convert strikethrough element with '~~' if it's in the middle of paragraph",
+  },
+];

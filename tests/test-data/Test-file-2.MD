@@ -5,3 +5,4 @@
 ##### Heading 5
 ###### Heading 6
 [GitHub Pages](https://pages.github.com/)
+~~Strikethrough text~~

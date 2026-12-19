@@ -5,6 +5,8 @@ TypeScript script that converts a Markdown file to HTML.
 ## List of markdown elements converting
 
 - headings 1 to 6
+- hyperling
+- strikethrough
 
 ## Prerequisites
 
