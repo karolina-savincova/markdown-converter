@@ -1,6 +1,15 @@
 import { expect, test, describe } from 'vitest';
 
-import { stringConverter, convertHeadings } from '../../src/utils/index.ts';
+import {
+  stringConverter,
+  convertHeadings,
+  convertHyperlinks,
+} from '../../src/utils/index.ts';
+
+import {
+  notConvertedHyperlink,
+  notConvertedHeadings,
+} from './coverter-test-data.ts';
 
 describe('converter', () => {
   describe('stringConverter', () => {
@@ -66,10 +75,46 @@ describe('converter', () => {
         output: 'paragraph # Heading 1 paragraph',
         description: 'Does not convert heading in the middle of paragraph',
       },
+
+      // Not converted elements
+      ...notConvertedHyperlink,
     ];
 
     test.for(headingTestCases)('$description', ({ input, output }) => {
       expect(convertHeadings(input)).toBe(output);
+    });
+  });
+
+  describe('convertHyperlinks', () => {
+    const hyperlinkTestCases = [
+      // Valid hyperlink
+      {
+        input: '[GitHub Pages](https://pages.github.com/)',
+        output: '<a href="https://pages.github.com/">GitHub Pages</a>',
+        description: "Converts hyperlink element if it's on line alone",
+      },
+      {
+        input: 'paragraph [GitHub Pages](https://pages.github.com/) paragraph',
+        output:
+          'paragraph <a href="https://pages.github.com/">GitHub Pages</a> paragraph',
+        description:
+          "Converts hyperlink element if it's in the middle of paragraph",
+      },
+
+      // Invalid hyperlink
+      {
+        input: '[GitHub Pages] (https://pages.github.com/)',
+        output: '[GitHub Pages] (https://pages.github.com/)',
+        description:
+          'Does not convert hyperlink element if there is space between brackets',
+      },
+
+      // Not converted elements
+      ...notConvertedHeadings,
+    ];
+
+    test.for(hyperlinkTestCases)('$description', ({ input, output }) => {
+      expect(convertHyperlinks(input)).toBe(output);
     });
   });
 });

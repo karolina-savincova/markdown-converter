@@ -5,6 +5,7 @@ import {
   saveFile,
   stringConverter,
   convertHeadings,
+  convertHyperlinks,
 } from './utils/index.ts';
 
 /**
@@ -38,7 +39,9 @@ export function markdownConverter(fileRelativePath: string | undefined): void {
    * Runs convert functions on each line and push the converted lines to convertedLines array.
    */
   inputLines.map((line) =>
-    convertedLines.push(stringConverter(line, [convertHeadings]))
+    convertedLines.push(
+      stringConverter(line, [convertHeadings, convertHyperlinks])
+    )
   );
 
   /**
