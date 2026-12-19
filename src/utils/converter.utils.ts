@@ -21,7 +21,7 @@ export function stringConverter(
 }
 
 /**
- * Converts a Markdown heading (1-6) line into its corresponding HTML heading element.
+ * Converts a Markdown headings (1-6) into its corresponding HTML heading element.
  *
  * @param {string} line - The string value to convert.
  * @returns {string} The updated string if matched, or the original string if not.
@@ -34,4 +34,14 @@ export function convertHeadings(line: string): string {
       return `<h${level}>${title}</h${level}>`;
     }
   );
+}
+
+/**
+ * Converts a Markdown hyperlink into its corresponding HTML hyperlink element.
+ *
+ * @param {string} line - The string value to convert.
+ * @returns {string} The updated string if matched, or the original string if not.
+ */
+export function convertHyperlinks(line: string): string {
+  return line.replaceAll(/(\[)(.+?)(])(\()(.+?)(\))/g, '<a href="$5">$2</a>');
 }
