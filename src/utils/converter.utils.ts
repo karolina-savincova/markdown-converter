@@ -45,3 +45,13 @@ export function convertHeadings(line: string): string {
 export function convertHyperlinks(line: string): string {
   return line.replaceAll(/(\[)(.+?)(])(\()(.+?)(\))/g, '<a href="$5">$2</a>');
 }
+
+/**
+ * Converts a Markdown strikethrough into its corresponding HTML strikethrough element.
+ *
+ * @param {string} line - The string value to convert.
+ * @returns {string} The updated string if matched, or the original string if not.
+ */
+export function convertStrikethroughs(line: string): string {
+  return line.replaceAll(/(~~)(.+?)(~~)/g, '<s>$2</s>');
+}
