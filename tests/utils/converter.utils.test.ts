@@ -4,11 +4,13 @@ import {
   stringConverter,
   convertHeadings,
   convertHyperlinks,
+  convertStrikethroughs,
 } from '../../src/utils/index.ts';
 
 import {
   notConvertedHyperlink,
   notConvertedHeadings,
+  notConvertedStrikethrough,
 } from './coverter-test-data.ts';
 
 describe('converter', () => {
@@ -78,6 +80,7 @@ describe('converter', () => {
 
       // Not converted elements
       ...notConvertedHyperlink,
+      ...notConvertedStrikethrough,
     ];
 
     test.for(headingTestCases)('$description', ({ input, output }) => {
@@ -111,10 +114,102 @@ describe('converter', () => {
 
       // Not converted elements
       ...notConvertedHeadings,
+      ...notConvertedStrikethrough,
     ];
 
     test.for(hyperlinkTestCases)('$description', ({ input, output }) => {
       expect(convertHyperlinks(input)).toBe(output);
+    });
+  });
+
+  describe('convertStrikethroughs', () => {
+    const strikethroughTestCases = [
+      // Valid strikethrough
+      {
+        input: '~~Strikethrough text~~',
+        output: '<s>Strikethrough text</s>',
+        description: "Converts strikethrough element if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ~~This is strikethrough text inside paragraph~~ paragraph',
+        output:
+          'paragraph <s>This is strikethrough text inside paragraph</s> paragraph',
+        description:
+          "Converts strikethrough element if it's in the middle of paragraph",
+      },
+
+      // Invalid strikethrough elements - missing 2 closing elements
+      {
+        input: '~~Strikethrough text',
+        output: '~~Strikethrough text',
+        description:
+          "Does not convert strikethrough element with missing 2 closing elements '~' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ~~This is strikethrough text inside paragraph paragraph',
+        output:
+          'paragraph ~~This is strikethrough text inside paragraph paragraph',
+        description:
+          "Does not convert strikethrough element with missing 2 closing elements '~' if it's in the middle of paragraph",
+      },
+
+      // Invalid strikethrough elements - missing 1 closing element
+      {
+        input: '~~Strikethrough text~',
+        output: '~~Strikethrough text~',
+        description:
+          "Does not convert strikethrough element with missing closing 1 element '~' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ~~This is strikethrough text inside paragraph~ paragraph',
+        output:
+          'paragraph ~~This is strikethrough text inside paragraph~ paragraph',
+        description:
+          "Does not convert strikethrough element with missing 1 closing element '~' if it's in the middle of paragraph",
+      },
+
+      // Invalid strikethrough elements - missing 2 opening elements
+      {
+        input: 'Strikethrough text~~',
+        output: 'Strikethrough text~~',
+        description:
+          "Does not convert strikethrough element with missing 2 opening elements '~' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph This is strikethrough text inside paragraph~~ paragraph',
+        output:
+          'paragraph This is strikethrough text inside paragraph~~ paragraph',
+        description:
+          "Does not convert strikethrough element with missing 2 opening elements '~' if it's in the middle of paragraph",
+      },
+
+      // Invalid strikethrough elements - missing 1 opening element
+      {
+        input: '~Strikethrough text~~',
+        output: '~Strikethrough text~~',
+        description:
+          "Does not convert strikethrough element with missing opening 1 element '~' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ~This is strikethrough text inside paragraph~~ paragraph',
+        output:
+          'paragraph ~This is strikethrough text inside paragraph~~ paragraph',
+        description:
+          "Does not convert strikethrough element with missing 1 opening element '~' if it's in the middle of paragraph",
+      },
+
+      // Not converted elements
+      ...notConvertedHeadings,
+      ...notConvertedHyperlink,
+    ];
+
+    test.for(strikethroughTestCases)('$description', ({ input, output }) => {
+      expect(convertStrikethroughs(input)).toBe(output);
     });
   });
 });

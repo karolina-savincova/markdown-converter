@@ -6,6 +6,7 @@ import {
   stringConverter,
   convertHeadings,
   convertHyperlinks,
+  convertStrikethroughs,
 } from './utils/index.ts';
 
 /**
@@ -40,7 +41,11 @@ export function markdownConverter(fileRelativePath: string | undefined): void {
    */
   inputLines.map((line) =>
     convertedLines.push(
-      stringConverter(line, [convertHeadings, convertHyperlinks])
+      stringConverter(line, [
+        convertHeadings,
+        convertHyperlinks,
+        convertStrikethroughs,
+      ])
     )
   );
 
