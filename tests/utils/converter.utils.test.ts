@@ -122,7 +122,7 @@ describe('converter', () => {
     });
   });
 
-  describe.skip('convertStrikethroughs', () => {
+  describe('convertStrikethroughs', () => {
     const strikethroughTestCases = [
       // Valid strikethrough
       {
