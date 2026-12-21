@@ -6,3 +6,4 @@
 ###### Heading 6
 [GitHub Pages](https://pages.github.com/)
 ~~Strikethrough text~~
+_This is italic text_

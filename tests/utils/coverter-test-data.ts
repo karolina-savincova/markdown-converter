@@ -61,3 +61,30 @@ export const notConvertedStrikethrough = [
       "Does not convert strikethrough element with '~~' if it's in the middle of paragraph",
   },
 ];
+
+export const notConvertedItalic = [
+  {
+    input: '*This is italic text*',
+    output: '*This is italic text*',
+    description:
+      "Does not convert italic element with '*' if it's on line alone",
+  },
+  {
+    input: '_This is italic text_',
+    output: '_This is italic text_',
+    description:
+      "Does not convert italic element with '_' if it's on line alone",
+  },
+  {
+    input: 'paragraph *This is italic text inside paragraph* paragraph',
+    output: 'paragraph *This is italic text inside paragraph* paragraph',
+    description:
+      "Does not convert italic element with '*' if it's in the middle of paragraph",
+  },
+  {
+    input: 'paragraph _This is italic text inside paragraph_ paragraph',
+    output: 'paragraph _This is italic text inside paragraph_ paragraph',
+    description:
+      "Does not convert italic element with '_' if it's in the middle of paragraph",
+  },
+];

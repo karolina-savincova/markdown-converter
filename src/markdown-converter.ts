@@ -7,6 +7,7 @@ import {
   convertHeadings,
   convertHyperlinks,
   convertStrikethroughs,
+  convertItalics,
 } from './utils/index.ts';
 
 /**
@@ -45,6 +46,7 @@ export function markdownConverter(fileRelativePath: string | undefined): void {
         convertHeadings,
         convertHyperlinks,
         convertStrikethroughs,
+        convertItalics,
       ])
     )
   );

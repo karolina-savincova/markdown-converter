@@ -5,6 +5,7 @@ import {
   convertHeadings,
   convertHyperlinks,
   convertStrikethroughs,
+  convertItalics,
 } from '../../src/utils/index.ts';
 
 import {
@@ -210,6 +211,175 @@ describe('converter', () => {
 
     test.for(strikethroughTestCases)('$description', ({ input, output }) => {
       expect(convertStrikethroughs(input)).toBe(output);
+    });
+  });
+
+  describe('convertItalics', () => {
+    const italicTestCases = [
+      // Valid italic
+      {
+        input: '*This is italic text*',
+        output: '<i>This is italic text</i>',
+        description: "Converts italic element with '*' if it's on line alone",
+      },
+      {
+        input: '_This is italic text_',
+        output: '<i>This is italic text</i>',
+        description: "Converts italic element with '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph *This is italic text inside paragraph* paragraph',
+        output:
+          'paragraph <i>This is italic text inside paragraph</i> paragraph',
+        description:
+          "Converts italic element with '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph _This is italic text inside paragraph_ paragraph',
+        output:
+          'paragraph <i>This is italic text inside paragraph</i> paragraph',
+        description:
+          "Converts italic element with '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid italic elements - 1 extra opening element
+      {
+        input: '**This is italic text*',
+        output: '**This is italic text*',
+        description:
+          "Does not convert italic element with extra opening element '*' if it's on line alone",
+      },
+      {
+        input: '__This is italic text_',
+        output: '__This is italic text_',
+        description:
+          "Does not convert italic element with extra opening element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph **This is italic text inside paragraph* paragraph',
+        output: 'paragraph **This is italic text inside paragraph* paragraph',
+        description:
+          "Does not convert italic element with extra opening element '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph __This is italic text inside paragraph_ paragraph',
+        output: 'paragraph __This is italic text inside paragraph_ paragraph',
+        description:
+          "Does not convert italic element with extra opening element '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid italic elements - 1 extra closing element
+      {
+        input: '*This is italic text**',
+        output: '*This is italic text**',
+        description:
+          "Does not convert italic element with extra closing element '*' if it's on line alone",
+      },
+      {
+        input: '_This is italic text__',
+        output: '_This is italic text__',
+        description:
+          "Does not convert italic element with extra closing element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph *This is italic text inside paragraph** paragraph',
+        output: 'paragraph *This is italic text inside paragraph** paragraph',
+        description:
+          "Does not convert italic element with extra closing element '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph _This is italic text inside paragraph__ paragraph',
+        output: 'paragraph _This is italic text inside paragraph__ paragraph',
+        description:
+          "Does not convert italic element with extra closing element '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid italic elements - missing opening element
+      {
+        input: 'This is italic text*',
+        output: 'This is italic text*',
+        description:
+          "Does not convert italic element with missing closing element '*' if it's on line alone",
+      },
+      {
+        input: 'This is italic text_',
+        output: 'This is italic text_',
+        description:
+          "Does not convert italic element with missing closing element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph This is italic text inside paragraph* paragraph',
+        output: 'paragraph This is italic text inside paragraph* paragraph',
+        description:
+          "Does not convert italic element with missing closing elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph This is italic text inside paragraph_ paragraph',
+        output: 'paragraph This is italic text inside paragraph_ paragraph',
+        description:
+          "Does not convert italic element with missing closing elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid italic elements - missing closing element
+      {
+        input: '*This is italic text',
+        output: '*This is italic text',
+        description:
+          "Does not convert italic element with missing closing element '*' if it's on line alone",
+      },
+      {
+        input: '_This is italic text',
+        output: '_This is italic text',
+        description:
+          "Does not convert italic element with missing closing element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph *This is italic text inside paragraph paragraph',
+        output: 'paragraph *This is italic text inside paragraph paragraph',
+        description:
+          "Does not convert italic element with missing 1 closing elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph _This is italic text inside paragraph paragraph',
+        output: 'paragraph _This is italic text inside paragraph paragraph',
+        description:
+          "Does not convert italic element with missing 1 closing elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid italic elements - mixed elements
+      {
+        input: '_This is italic text*',
+        output: '_This is italic text*',
+        description:
+          'Does not convert italic element with mixed opening and closing elements',
+      },
+      {
+        input: '*This is italic text_',
+        output: '*This is italic text_',
+        description:
+          'Does not convert italic element with mixed closing and opening elements',
+      },
+      {
+        input: 'paragraph _This is italic text* inside paragraph paragraph',
+        output: 'paragraph _This is italic text* inside paragraph paragraph',
+        description:
+          "Does not convert italic element with mixed opening and closing elements if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph *This is italic text_ inside paragraph paragraph',
+        output: 'paragraph *This is italic text_ inside paragraph paragraph',
+        description:
+          "Does not convert italic element with mixed closing and opening elements if it's in the middle of paragraph",
+      },
+
+      // Not converted elements
+      ...notConvertedHeadings,
+      ...notConvertedHyperlink,
+      ...notConvertedStrikethrough,
+    ];
+
+    test.for(italicTestCases)('$description', ({ input, output }) => {
+      expect(convertItalics(input)).toBe(output);
     });
   });
 });
