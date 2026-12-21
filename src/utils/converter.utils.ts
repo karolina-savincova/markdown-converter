@@ -55,3 +55,16 @@ export function convertHyperlinks(line: string): string {
 export function convertStrikethroughs(line: string): string {
   return line.replaceAll(/(~~)(.+?)(~~)/g, '<s>$2</s>');
 }
+
+/**
+ * Converts a Markdown italic into its corresponding HTML italic element.
+ *
+ * @param {string} line - The string value to convert.
+ * @returns {string} The updated string if matched, or the original string if not.
+ */
+export function convertItalics(line: string): string {
+  return line.replaceAll(
+    /(?<![*_])([*_])([^*_\r\n]+?)(?<![*_])\1(?![*_])/g,
+    '<i>$2</i>'
+  );
+}
