@@ -6,12 +6,15 @@ import {
   convertHyperlinks,
   convertStrikethroughs,
   convertItalics,
+  convertBolds,
 } from '../../src/utils/index.ts';
 
 import {
   notConvertedHyperlink,
   notConvertedHeadings,
   notConvertedStrikethrough,
+  notConvertedBold,
+  notConvertedItalic,
 } from './coverter-test-data.ts';
 
 describe('converter', () => {
@@ -82,6 +85,8 @@ describe('converter', () => {
       // Not converted elements
       ...notConvertedHyperlink,
       ...notConvertedStrikethrough,
+      ...notConvertedItalic,
+      ...notConvertedBold,
     ];
 
     test.for(headingTestCases)('$description', ({ input, output }) => {
@@ -116,6 +121,8 @@ describe('converter', () => {
       // Not converted elements
       ...notConvertedHeadings,
       ...notConvertedStrikethrough,
+      ...notConvertedItalic,
+      ...notConvertedBold,
     ];
 
     test.for(hyperlinkTestCases)('$description', ({ input, output }) => {
@@ -207,6 +214,8 @@ describe('converter', () => {
       // Not converted elements
       ...notConvertedHeadings,
       ...notConvertedHyperlink,
+      ...notConvertedItalic,
+      ...notConvertedBold,
     ];
 
     test.for(strikethroughTestCases)('$description', ({ input, output }) => {
@@ -376,10 +385,153 @@ describe('converter', () => {
       ...notConvertedHeadings,
       ...notConvertedHyperlink,
       ...notConvertedStrikethrough,
+      ...notConvertedBold,
     ];
 
     test.for(italicTestCases)('$description', ({ input, output }) => {
       expect(convertItalics(input)).toBe(output);
+    });
+  });
+
+  describe('convertBolds', () => {
+    const boldTestCases = [
+      // Valid bold elements
+      {
+        input: '**This is bold text**',
+        output: '<b>This is bold text</b>',
+        description: "Converts bold element with '**' if it's on line alone",
+      },
+      {
+        input: '__This is bold text__',
+        output: '<b>This is bold text</b>',
+        description: "Converts bold element with '__' if it's on line alone",
+      },
+      {
+        input: 'paragraph **This is bold text inside paragraph** paragraph',
+        output: 'paragraph <b>This is bold text inside paragraph</b> paragraph',
+        description:
+          "Converts bold element with '**' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph __This is bold text inside paragraph__ paragraph',
+        output: 'paragraph <b>This is bold text inside paragraph</b> paragraph',
+        description:
+          "Converts bold element with '__' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold elements - missing 2 closing elements
+      {
+        input: '**This is bold text',
+        output: '**This is bold text',
+        description:
+          "Does not convert bold element with missing 2 closing elements '*' if it's on line alone",
+      },
+      {
+        input: '__This is bold text',
+        output: '__This is bold text',
+        description:
+          "Does not convert bold element with missing closing 2 elements '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph **This is bold text inside paragraph paragraph',
+        output: 'paragraph **This is bold text inside paragraph paragraph',
+        description:
+          "Does not convert bold element with missing 2 closing elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph __This is bold text inside paragraph paragraph',
+        output: 'paragraph __This is bold text inside paragraph paragraph',
+        description:
+          "Does not convert bold element with missing 2 closing elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold elements - missing 1 closing element
+      {
+        input: '**This is bold text*',
+        output: '**This is bold text*',
+        description:
+          "Does not convert bold element with missing 1 closing element '*' if it's on line alone",
+      },
+      {
+        input: '__This is bold text_',
+        output: '__This is bold text_',
+        description:
+          "Does not convert bold element with missing 1 closing element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph **This is bold text inside paragraph* paragraph',
+        output: 'paragraph **This is bold text inside paragraph* paragraph',
+        description:
+          "Does not convert bold element with missing 1 closing elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph __This is bold text inside paragraph_ paragraph',
+        output: 'paragraph __This is bold text inside paragraph_ paragraph',
+        description:
+          "Does not convert bold element with missing 1 closing elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold elements - missing 2 opening elements
+      {
+        input: 'This is bold text**',
+        output: 'This is bold text**',
+        description:
+          "Does not convert bold element with missing 2 opening elements '*' if it's on line alone",
+      },
+      {
+        input: 'This is bold text__',
+        output: 'This is bold text__',
+        description:
+          "Does not convert bold element with missing 2 opening elements '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph This is bold text inside paragraph** paragraph',
+        output: 'paragraph This is bold text inside paragraph** paragraph',
+        description:
+          "Does not convert bold element with missing 2 opening elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph This is bold text inside paragraph__ paragraph',
+        output: 'paragraph This is bold text inside paragraph__ paragraph',
+        description:
+          "Does not convert bold element with missing 2 opening elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold elements - missing 1 opening element
+      {
+        input: '*This is bold text**',
+        output: '*This is bold text**',
+        description:
+          "Does not convert bold element with missing 1 opening element '*' if it's on line alone",
+      },
+      {
+        input: '_This is bold text__',
+        output: '_This is bold text__',
+        description:
+          "Does not convert bold element with missing 1 opening element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph *This is bold text inside paragraph** paragraph',
+        output: 'paragraph *This is bold text inside paragraph** paragraph',
+        description:
+          "Does not convert bold element with missing 1 opening elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input: 'paragraph _This is bold text inside paragraph__ paragraph',
+        output: 'paragraph _This is bold text inside paragraph__ paragraph',
+        description:
+          "Does not convert bold element with missing 1 opening elements '_' if it's in the middle of paragraph",
+      },
+
+      // Not converted elements
+      ...notConvertedHeadings,
+      ...notConvertedHyperlink,
+      ...notConvertedStrikethrough,
+      ...notConvertedItalic,
+    ];
+
+    test.for(boldTestCases)('$description', ({ input, output }) => {
+      expect(convertBolds(input)).toBe(output);
     });
   });
 });

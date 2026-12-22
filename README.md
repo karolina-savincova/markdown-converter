@@ -8,6 +8,7 @@ TypeScript script that converts a Markdown file to HTML.
 - hyperling
 - strikethrough
 - italic
+- bolds
 
 ## Prerequisites
 

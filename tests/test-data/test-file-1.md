@@ -7,3 +7,4 @@
 [GitHub Pages](https://pages.github.com/)
 ~~Strikethrough text~~
 _This is italic text_
+**This is bold text**
