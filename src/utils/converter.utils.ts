@@ -94,3 +94,13 @@ export function convertBoldItalics(line: string): string {
     '<b><i>$2</i></b>'
   );
 }
+
+/**
+ * Converts a Markdown paragraph into its corresponding HTML paragraph element.
+ *
+ * @param {string} line - The string value to convert.
+ * @returns {string} The updated string if matched, or the original string if not.
+ */
+export function convertParagraphs(line: string): string {
+  return line.replaceAll(/^([^(<[~*_\r\n].+)/g, '<p>$1</p>');
+}

@@ -10,6 +10,7 @@ import {
   convertItalics,
   convertBolds,
   convertBoldItalics,
+  convertParagraphs,
 } from './utils/index.ts';
 
 /**
@@ -51,6 +52,7 @@ export function markdownConverter(fileRelativePath: string | undefined): void {
         convertItalics,
         convertBolds,
         convertBoldItalics,
+        convertParagraphs,
       ])
     )
   );
