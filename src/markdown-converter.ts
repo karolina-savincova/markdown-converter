@@ -9,6 +9,7 @@ import {
   convertStrikethroughs,
   convertItalics,
   convertBolds,
+  convertBoldItalics,
 } from './utils/index.ts';
 
 /**
@@ -49,6 +50,7 @@ export function markdownConverter(fileRelativePath: string | undefined): void {
         convertStrikethroughs,
         convertItalics,
         convertBolds,
+        convertBoldItalics,
       ])
     )
   );
