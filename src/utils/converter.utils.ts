@@ -81,3 +81,16 @@ export function convertBolds(line: string): string {
     '<b>$2</b>'
   );
 }
+
+/**
+ * Converts a Markdown bold and italic into its corresponding HTML bold and italic element.
+ *
+ * @param {string} line - The string value to convert.
+ * @returns {string} The updated string if matched, or the original string if not.
+ */
+export function convertBoldItalics(line: string): string {
+  return line.replaceAll(
+    /(?<![*_])([*_]{3})([^*_\r\n]+?)(?<![*_])\1(?![*_]{3})/g,
+    '<b><i>$2</i></b>'
+  );
+}

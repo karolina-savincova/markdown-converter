@@ -7,6 +7,7 @@ import {
   convertStrikethroughs,
   convertItalics,
   convertBolds,
+  convertBoldItalics,
 } from '../../src/utils/index.ts';
 
 import {
@@ -15,6 +16,7 @@ import {
   notConvertedStrikethrough,
   notConvertedBold,
   notConvertedItalic,
+  notConvertedBoldItalic,
 } from './coverter-test-data.ts';
 
 describe('converter', () => {
@@ -87,6 +89,7 @@ describe('converter', () => {
       ...notConvertedStrikethrough,
       ...notConvertedItalic,
       ...notConvertedBold,
+      ...notConvertedBoldItalic,
     ];
 
     test.for(headingTestCases)('$description', ({ input, output }) => {
@@ -123,6 +126,7 @@ describe('converter', () => {
       ...notConvertedStrikethrough,
       ...notConvertedItalic,
       ...notConvertedBold,
+      ...notConvertedBoldItalic,
     ];
 
     test.for(hyperlinkTestCases)('$description', ({ input, output }) => {
@@ -216,6 +220,7 @@ describe('converter', () => {
       ...notConvertedHyperlink,
       ...notConvertedItalic,
       ...notConvertedBold,
+      ...notConvertedBoldItalic,
     ];
 
     test.for(strikethroughTestCases)('$description', ({ input, output }) => {
@@ -386,6 +391,7 @@ describe('converter', () => {
       ...notConvertedHyperlink,
       ...notConvertedStrikethrough,
       ...notConvertedBold,
+      ...notConvertedBoldItalic,
     ];
 
     test.for(italicTestCases)('$description', ({ input, output }) => {
@@ -528,10 +534,232 @@ describe('converter', () => {
       ...notConvertedHyperlink,
       ...notConvertedStrikethrough,
       ...notConvertedItalic,
+      ...notConvertedBoldItalic,
     ];
 
     test.for(boldTestCases)('$description', ({ input, output }) => {
       expect(convertBolds(input)).toBe(output);
+    });
+  });
+
+  describe('convertBoldItalics', () => {
+    const boldItalicTestCases = [
+      // Valid bold italic elements
+      {
+        input: '***This is bold and italic text***',
+        output: '<b><i>This is bold and italic text</i></b>',
+        description:
+          "Converts bold italic element with '***' if it's on line alone",
+      },
+      {
+        input: '___This is bold and italic text___',
+        output: '<b><i>This is bold and italic text</i></b>',
+        description:
+          "Converts bold italic element with '___' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ***This is bold and italic text inside paragraph*** paragraph',
+        output:
+          'paragraph <b><i>This is bold and italic text inside paragraph</i></b> paragraph',
+        description:
+          "Converts bold italic element with '***' if it's in the middle of paragraph",
+      },
+      {
+        input:
+          'paragraph ___This is bold and italic text inside paragraph___ paragraph',
+        output:
+          'paragraph <b><i>This is bold and italic text inside paragraph</i></b> paragraph',
+        description:
+          "Converts bold italic element with '___' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold italic elements - missing 3 closing elements
+      {
+        input: '***This is bold and italic text',
+        output: '***This is bold and italic text',
+        description:
+          "Does not convert bold italic element with missing 3 closing elements '*' if it's on line alone",
+      },
+      {
+        input: '___This is bold and italic text',
+        output: '___This is bold and italic text',
+        description:
+          "Does not convert bold italic element with missing closing 3 elements '_' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ***This is bold and italic text inside paragraph paragraph',
+        output:
+          'paragraph ***This is bold and italic text inside paragraph paragraph',
+        description:
+          "Does not convert bold italic element with missing 3 closing elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input:
+          'paragraph ___This is bold and italic text inside paragraph paragraph',
+        output:
+          'paragraph ___This is bold and italic text inside paragraph paragraph',
+        description:
+          "Does not convert bold italic element with missing 3 closing elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold italic elements - missing 2 closing element
+      {
+        input: '***This is bold and italic text*',
+        output: '***This is bold and italic text*',
+        description:
+          "Does not convert bold italic element with missing 2 closing element '*' if it's on line alone",
+      },
+      {
+        input: '___This is bold and italic text_',
+        output: '___This is bold and italic text_',
+        description:
+          "Does not convert bold italic element with missing 2 closing element '_' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ***This is bold and italic text inside paragraph* paragraph',
+        output:
+          'paragraph ***This is bold and italic text inside paragraph* paragraph',
+        description:
+          "Does not convert bold italic element with missing 2 closing elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input:
+          'paragraph ___This is bold and italic text inside paragraph_ paragraph',
+        output:
+          'paragraph ___This is bold and italic text inside paragraph_ paragraph',
+        description:
+          "Does not convert bold italic element with missing 2 closing elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold italic elements - missing 1 closing element
+      {
+        input: '***This is bold and italic text**',
+        output: '***This is bold and italic text**',
+        description:
+          "Does not convert bold italic element with missing 1 closing element '*' if it's on line alone",
+      },
+      {
+        input: '___This is bold and italic text__',
+        output: '___This is bold and italic text__',
+        description:
+          "Does not convert bold italic element with missing 1 closing element '_' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ***This is bold and italic text inside paragraph** paragraph',
+        output:
+          'paragraph ***This is bold and italic text inside paragraph** paragraph',
+        description:
+          "Does not convert bold italic element with missing 1 closing elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input:
+          'paragraph ___This is bold and italic text inside paragraph__ paragraph',
+        output:
+          'paragraph ___This is bold and italic text inside paragraph__ paragraph',
+        description:
+          "Does not convert bold italic element with missing 1 closing elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold italic elements - missing 3 opening elements
+      {
+        input: 'This is bold and italic text***',
+        output: 'This is bold and italic text***',
+        description:
+          "Does not convert bold italic element with missing 3 opening elements '*' if it's on line alone",
+      },
+      {
+        input: 'This is bold and italic text___',
+        output: 'This is bold and italic text___',
+        description:
+          "Does not convert bold italic element with missing 3 opening elements '_' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph This is bold and italic text inside paragraph*** paragraph',
+        output:
+          'paragraph This is bold and italic text inside paragraph*** paragraph',
+        description:
+          "Does not convert bold italic element with missing 3 opening elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input:
+          'paragraph This is bold and italic text inside paragraph___ paragraph',
+        output:
+          'paragraph This is bold and italic text inside paragraph___ paragraph',
+        description:
+          "Does not convert bold italic element with missing 3 opening elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold italic elements - missing 2 opening element
+      {
+        input: '*This is bold and italic text***',
+        output: '*This is bold and italic text***',
+        description:
+          "Does not convert bold italic element with missing 1 opening element '*' if it's on line alone",
+      },
+      {
+        input: '_This is bold and italic text___',
+        output: '_This is bold and italic text___',
+        description:
+          "Does not convert bold italic element with missing 1 opening element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph *This is bold and italic text*** paragraph',
+        output: 'paragraph *This is bold and italic text*** paragraph',
+        description:
+          "Does not convert bold italic element with missing 1 opening elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input:
+          'paragraph _This is bold and italic text inside paragraph___ paragraph',
+        output:
+          'paragraph _This is bold and italic text inside paragraph___ paragraph',
+        description:
+          "Does not convert bold italic element with missing 1 opening elements '_' if it's in the middle of paragraph",
+      },
+
+      // Invalid bold italic elements - missing 1 opening element
+      {
+        input: '**This is bold and italic text***',
+        output: '**This is bold and italic text***',
+        description:
+          "Does not convert bold italic element with missing 2 opening element '*' if it's on line alone",
+      },
+      {
+        input: '__This is bold and italic text___',
+        output: '__This is bold and italic text___',
+        description:
+          "Does not convert bold italic element with missing 2 opening element '_' if it's on line alone",
+      },
+      {
+        input: 'paragraph **This is bold and italic text*** paragraph',
+        output: 'paragraph **This is bold and italic text*** paragraph',
+        description:
+          "Does not convert bold italic element with missing 2 opening elements '*' if it's in the middle of paragraph",
+      },
+      {
+        input:
+          'paragraph __This is bold and italic text inside paragraph___ paragraph',
+        output:
+          'paragraph __This is bold and italic text inside paragraph___ paragraph',
+        description:
+          "Does not convert bold italic element with missing 2 opening elements '_' if it's in the middle of paragraph",
+      },
+
+      // Not converted elements
+      ...notConvertedHeadings,
+      ...notConvertedHyperlink,
+      ...notConvertedStrikethrough,
+      ...notConvertedItalic,
+      ...notConvertedBold,
+    ];
+
+    test.for(boldItalicTestCases)('$description', ({ input, output }) => {
+      expect(convertBoldItalics(input)).toBe(output);
     });
   });
 });

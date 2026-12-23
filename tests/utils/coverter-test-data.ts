@@ -115,3 +115,34 @@ export const notConvertedBold = [
       "Does not convert bold element with '__' if it's in the middle of paragraph",
   },
 ];
+
+export const notConvertedBoldItalic = [
+  {
+    input: '***This is bold and italic text***',
+    output: '***This is bold and italic text***',
+    description:
+      "Does not convert bold italic element with '***' if it's on line alone",
+  },
+  {
+    input: '___This is bold and italic text___',
+    output: '___This is bold and italic text___',
+    description:
+      "Does not convert bold italic element with '___' if it's on line alone",
+  },
+  {
+    input:
+      'paragraph ***This is bold and italic text inside paragraph*** paragraph',
+    output:
+      'paragraph ***This is bold and italic text inside paragraph*** paragraph',
+    description:
+      "Does not convert bold italic element with '***' if it's in the middle of paragraph",
+  },
+  {
+    input:
+      'paragraph ___This is bold and italic text inside paragraph___ paragraph',
+    output:
+      'paragraph ___This is bold and italic text inside paragraph___ paragraph',
+    description:
+      "Does not convert bold italic element with '___' if it's in the middle of paragraph",
+  },
+];
