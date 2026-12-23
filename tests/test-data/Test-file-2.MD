@@ -9,3 +9,5 @@
 _This is italic text_
 **This is bold text**
 ***This is bold and italic text***
+paragraph
+paragraph **This is bold text inside paragraph** paragraph

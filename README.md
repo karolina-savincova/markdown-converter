@@ -10,6 +10,7 @@ TypeScript script that converts a Markdown file to HTML.
 - italic
 - bold
 - bold and italic
+- paragraph
 
 ## Prerequisites
 

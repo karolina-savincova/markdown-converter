@@ -8,6 +8,7 @@ import {
   convertItalics,
   convertBolds,
   convertBoldItalics,
+  convertParagraphs,
 } from '../../src/utils/index.ts';
 
 import {
@@ -760,6 +761,32 @@ describe('converter', () => {
 
     test.for(boldItalicTestCases)('$description', ({ input, output }) => {
       expect(convertBoldItalics(input)).toBe(output);
+    });
+  });
+
+  describe('convertParagraphs', () => {
+    const paragraphTestCases = [
+      // Valid paragraph elements
+      {
+        input:
+          'paragraph ***This is bold and italic text inside paragraph*** paragraph',
+        output:
+          '<p>paragraph ***This is bold and italic text inside paragraph*** paragraph</p>',
+        description:
+          'Converts paragraph element with element in the middle of paragraph',
+      },
+
+      // Not converted elements
+      {
+        input: '***This is bold and italic text***',
+        output: '***This is bold and italic text***',
+        description:
+          "Converts bold italic element with '***' if it's on line alone",
+      },
+    ];
+
+    test.for(paragraphTestCases)('$description', ({ input, output }) => {
+      expect(convertParagraphs(input)).toBe(output);
     });
   });
 });
