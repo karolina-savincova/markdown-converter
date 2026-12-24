@@ -43,7 +43,10 @@ export function convertHeadings(line: string): string {
  * @returns {string} The updated string if matched, or the original string if not.
  */
 export function convertHyperlinks(line: string): string {
-  return line.replaceAll(/(\[)(.+?)(])(\()(.+?)(\))/g, '<a href="$5">$2</a>');
+  return line.replaceAll(
+    /(?<![\\])(\[)(.+?)(])(\()(.+?)(\))/g,
+    '<a href="$5">$2</a>'
+  );
 }
 
 /**
@@ -53,7 +56,7 @@ export function convertHyperlinks(line: string): string {
  * @returns {string} The updated string if matched, or the original string if not.
  */
 export function convertStrikethroughs(line: string): string {
-  return line.replaceAll(/(~~)(.+?)(~~)/g, '<s>$2</s>');
+  return line.replaceAll(/(?<![\\])(~~)(.+?)(~~)/g, '<s>$2</s>');
 }
 
 /**
@@ -64,7 +67,7 @@ export function convertStrikethroughs(line: string): string {
  */
 export function convertItalics(line: string): string {
   return line.replaceAll(
-    /(?<![*_])([*_])([^*_\r\n]+?)(?<![*_])\1(?![*_])/g,
+    /(?<![\\*_])([*_])([^\\*_\r\n]+?)(?<![*_])\1(?![*_])/g,
     '<i>$2</i>'
   );
 }
@@ -77,7 +80,7 @@ export function convertItalics(line: string): string {
  */
 export function convertBolds(line: string): string {
   return line.replaceAll(
-    /(?<![*_])([*_]{2})([^*_\r\n]+?)(?<![*_])\1(?![*_]{2})/g,
+    /(?<![\\*_])([*_]{2})([^\\*_\r\n]+?)(?<![*_])\1(?![*_]{2})/g,
     '<b>$2</b>'
   );
 }
@@ -90,7 +93,7 @@ export function convertBolds(line: string): string {
  */
 export function convertBoldItalics(line: string): string {
   return line.replaceAll(
-    /(?<![*_])([*_]{3})([^*_\r\n]+?)(?<![*_])\1(?![*_]{3})/g,
+    /(?<![\\*_])([*_]{3})([^\\*_\r\n]+?)(?<![*_])\1(?![*_]{3})/g,
     '<b><i>$2</i></b>'
   );
 }

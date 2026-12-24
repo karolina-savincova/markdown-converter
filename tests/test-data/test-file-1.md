@@ -11,3 +11,4 @@ _This is italic text_
 ***This is bold and italic text***
 paragraph
 paragraph **This is bold text inside paragraph** paragraph
+paragraph \*\*This is escaped bold text inside paragraph\*\* paragraph

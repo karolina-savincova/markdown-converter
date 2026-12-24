@@ -1,6 +1,6 @@
 # Markdown converter
 
-TypeScript script that converts a Markdown file to HTML.
+TypeScript script that converts a Markdown file to HTML. Does not convert ignored elements.
 
 ## List of markdown elements converting
 
