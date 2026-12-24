@@ -38,8 +38,8 @@ export const notConvertedHyperlink = [
     description: "Does not convert Hyperlink element if it's on line alone",
   },
   {
-    input: 'paragraph[GitHub Pages](https://pages.github.com/) paragraph',
-    output: 'paragraph[GitHub Pages](https://pages.github.com/) paragraph',
+    input: 'paragraph [GitHub Pages](https://pages.github.com/) paragraph',
+    output: 'paragraph [GitHub Pages](https://pages.github.com/) paragraph',
     description:
       "Does not convert Hyperlink element if it's in the middle of paragraph",
   },
@@ -47,8 +47,8 @@ export const notConvertedHyperlink = [
 
 export const notConvertedStrikethrough = [
   {
-    input: '~~Strikethrough text~~',
-    output: '~~Strikethrough text~~',
+    input: '~~This is strikethrough text~~',
+    output: '~~This is strikethrough text~~',
     description:
       "Does not convert strikethrough element with '~~' if it's on line alone",
   },
@@ -144,5 +144,120 @@ export const notConvertedBoldItalic = [
       'paragraph ___This is bold and italic text inside paragraph___ paragraph',
     description:
       "Does not convert bold italic element with '___' if it's in the middle of paragraph",
+  },
+];
+
+export const notConvertedEscapedElements = [
+  {
+    input: '\\[Escaped GitHub Pages\\](https://pages.github.com/)',
+    output: '\\[Escaped GitHub Pages\\](https://pages.github.com/)',
+    description:
+      "Does not convert escaped Hyperlink element if it's on line alone",
+  },
+  {
+    input:
+      'paragraph \\[Escaped GitHub Pages\\](https://pages.github.com/) paragraph',
+    output:
+      'paragraph \\[Escaped GitHub Pages\\](https://pages.github.com/) paragraph',
+    description:
+      "Does not convert escaped Hyperlink element if it's in the middle of paragraph",
+  },
+  {
+    input: '\\~\\~This is escaped strikethrough text\\~\\~',
+    output: '\\~\\~This is escaped strikethrough text\\~\\~',
+    description:
+      "Does not convert escaped strikethrough element with '~~' if it's on line alone",
+  },
+  {
+    input:
+      'paragraph \\~\\~This is escaped strikethrough text inside paragraph\\~\\~ paragraph',
+    output:
+      'paragraph \\~\\~This is escaped strikethrough text inside paragraph\\~\\~ paragraph',
+    description:
+      "Does not convert escaped strikethrough element with '~~' if it's in the middle of paragraph",
+  },
+  {
+    input: '\\*This is escaped italic text\\*',
+    output: '\\*This is escaped italic text\\*',
+    description:
+      "Does not convert escaped italic element with '*' if it's on line alone",
+  },
+  {
+    input: '\\_This is escaped italic text\\_',
+    output: '\\_This is escaped italic text\\_',
+    description:
+      "Does not convert escaped italic element with '_' if it's on line alone",
+  },
+  {
+    input:
+      'paragraph \\*This is escaped italic text inside paragraph\\* paragraph',
+    output:
+      'paragraph \\*This is escaped italic text inside paragraph\\* paragraph',
+    description:
+      "Does not convert escaped italic element with '*' if it's in the middle of paragraph",
+  },
+  {
+    input:
+      'paragraph \\_This is escaped italic text inside paragraph\\_ paragraph',
+    output:
+      'paragraph \\_This is escaped italic text inside paragraph\\_ paragraph',
+    description:
+      "Does not convert escaped italic element with '_' if it's in the middle of paragraph",
+  },
+  {
+    input: '\\*\\*This is escaped bold text\\*\\*',
+    output: '\\*\\*This is escaped bold text\\*\\*',
+    description:
+      "Does not convert escaped bold element with '**' if it's on line alone",
+  },
+  {
+    input: '\\_\\_This is escaped bold text\\_\\_',
+    output: '\\_\\_This is escaped bold text\\_\\_',
+    description:
+      "Does not convert escaped bold element with '__' if it's on line alone",
+  },
+  {
+    input:
+      'paragraph \\*\\*This is escaped bold text inside paragraph\\*\\* paragraph',
+    output:
+      'paragraph \\*\\*This is escaped bold text inside paragraph\\*\\* paragraph',
+    description:
+      "Does not convert escaped bold element with '**' if it's in the middle of paragraph",
+  },
+  {
+    input:
+      'paragraph \\_\\_This is escaped bold text inside paragraph\\_\\_ paragraph',
+    output:
+      'paragraph \\_\\_This is escaped bold text inside paragraph\\_\\_ paragraph',
+    description:
+      "Does not convert escaped bold element with '__' if it's in the middle of paragraph",
+  },
+  {
+    input: '\\*\\*\\*This is escaped bold and italic text\\*\\*\\*',
+    output: '\\*\\*\\*This is escaped bold and italic text\\*\\*\\*',
+    description:
+      "Does not convert escaped bold italic element with '***' if it's on line alone",
+  },
+  {
+    input: '\\_\\_\\_This is escaped bold and italic text\\_\\_\\_',
+    output: '\\_\\_\\_This is escaped bold and italic text\\_\\_\\_',
+    description:
+      "Does not convert escaped bold italic element with '___' if it's on line alone",
+  },
+  {
+    input:
+      'paragraph \\*\\*\\*This is escaped bold and italic text inside paragraph\\*\\*\\* paragraph',
+    output:
+      'paragraph \\*\\*\\*This is escaped bold and italic text inside paragraph\\*\\*\\* paragraph',
+    description:
+      "Does not convert escaped bold italic element with '***' if it's in the middle of paragraph",
+  },
+  {
+    input:
+      'paragraph \\_\\_\\_This is escaped bold and italic text inside paragraph\\_\\_\\_ paragraph',
+    output:
+      'paragraph \\_\\_\\_This is escaped bold and italic text inside paragraph\\_\\_\\_ paragraph',
+    description:
+      "Does not convert escaped bold italic element with '___' if it's in the middle of paragraph",
   },
 ];

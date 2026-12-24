@@ -18,6 +18,7 @@ import {
   notConvertedBold,
   notConvertedItalic,
   notConvertedBoldItalic,
+  notConvertedEscapedElements,
 } from './coverter-test-data.ts';
 
 describe('converter', () => {
@@ -91,6 +92,7 @@ describe('converter', () => {
       ...notConvertedItalic,
       ...notConvertedBold,
       ...notConvertedBoldItalic,
+      ...notConvertedEscapedElements,
     ];
 
     test.for(headingTestCases)('$description', ({ input, output }) => {
@@ -128,6 +130,7 @@ describe('converter', () => {
       ...notConvertedItalic,
       ...notConvertedBold,
       ...notConvertedBoldItalic,
+      ...notConvertedEscapedElements,
     ];
 
     test.for(hyperlinkTestCases)('$description', ({ input, output }) => {
@@ -222,6 +225,7 @@ describe('converter', () => {
       ...notConvertedItalic,
       ...notConvertedBold,
       ...notConvertedBoldItalic,
+      ...notConvertedEscapedElements,
     ];
 
     test.for(strikethroughTestCases)('$description', ({ input, output }) => {
@@ -393,6 +397,7 @@ describe('converter', () => {
       ...notConvertedStrikethrough,
       ...notConvertedBold,
       ...notConvertedBoldItalic,
+      ...notConvertedEscapedElements,
     ];
 
     test.for(italicTestCases)('$description', ({ input, output }) => {
@@ -536,6 +541,7 @@ describe('converter', () => {
       ...notConvertedStrikethrough,
       ...notConvertedItalic,
       ...notConvertedBoldItalic,
+      ...notConvertedEscapedElements,
     ];
 
     test.for(boldTestCases)('$description', ({ input, output }) => {
@@ -757,6 +763,7 @@ describe('converter', () => {
       ...notConvertedStrikethrough,
       ...notConvertedItalic,
       ...notConvertedBold,
+      ...notConvertedEscapedElements,
     ];
 
     test.for(boldItalicTestCases)('$description', ({ input, output }) => {
@@ -782,6 +789,14 @@ describe('converter', () => {
         output: '***This is bold and italic text***',
         description:
           "Converts bold italic element with '***' if it's on line alone",
+      },
+      {
+        input:
+          'paragraph \\*\\*This is escaped bold text inside paragraph\\*\\* paragraph',
+        output:
+          '<p>paragraph \\*\\*This is escaped bold text inside paragraph\\*\\* paragraph</p>',
+        description:
+          "Converts escaped bold element with '**' if it's in the middle of paragraph",
       },
     ];
 
