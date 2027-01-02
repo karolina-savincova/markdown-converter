@@ -11,6 +11,7 @@ TypeScript script that converts a Markdown file to HTML. Does not convert ignore
 - bold
 - bold and italic
 - paragraph
+- image
 
 ## Prerequisites
 

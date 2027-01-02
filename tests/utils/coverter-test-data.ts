@@ -147,6 +147,41 @@ export const notConvertedBoldItalic = [
   },
 ];
 
+export const notConvertedImage = [
+  {
+    input:
+      '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg "octocat")',
+    output:
+      '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg "octocat")',
+    description:
+      "Does not convert Image element without title if it's on line alone",
+  },
+  {
+    input:
+      'paragraph ![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg "octocat") paragraph',
+    output:
+      'paragraph ![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg "octocat") paragraph',
+    description:
+      "Does not convert Image element without title if it's in the middle of paragraph",
+  },
+  {
+    input:
+      '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg)',
+    output:
+      '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg)',
+    description:
+      "Does not convert Image element without title if it's on line alone",
+  },
+  {
+    input:
+      'paragraph ![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg) paragraph',
+    output:
+      'paragraph ![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg) paragraph',
+    description:
+      "Does not convert Hyperlink Image element without title if it's in the middle of paragraph",
+  },
+];
+
 export const notConvertedEscapedElements = [
   {
     input: '\\[Escaped GitHub Pages\\](https://pages.github.com/)',

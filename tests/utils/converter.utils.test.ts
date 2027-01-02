@@ -9,6 +9,7 @@ import {
   convertBolds,
   convertBoldItalics,
   convertParagraphs,
+  convertImages,
 } from '../../src/utils/index.ts';
 
 import {
@@ -19,6 +20,7 @@ import {
   notConvertedItalic,
   notConvertedBoldItalic,
   notConvertedEscapedElements,
+  notConvertedImage,
 } from './coverter-test-data.ts';
 
 describe('converter', () => {
@@ -93,6 +95,7 @@ describe('converter', () => {
       ...notConvertedBold,
       ...notConvertedBoldItalic,
       ...notConvertedEscapedElements,
+      ...notConvertedImage,
     ];
 
     test.for(headingTestCases)('$description', ({ input, output }) => {
@@ -131,6 +134,7 @@ describe('converter', () => {
       ...notConvertedBold,
       ...notConvertedBoldItalic,
       ...notConvertedEscapedElements,
+      ...notConvertedImage,
     ];
 
     test.for(hyperlinkTestCases)('$description', ({ input, output }) => {
@@ -226,6 +230,7 @@ describe('converter', () => {
       ...notConvertedBold,
       ...notConvertedBoldItalic,
       ...notConvertedEscapedElements,
+      ...notConvertedImage,
     ];
 
     test.for(strikethroughTestCases)('$description', ({ input, output }) => {
@@ -398,6 +403,7 @@ describe('converter', () => {
       ...notConvertedBold,
       ...notConvertedBoldItalic,
       ...notConvertedEscapedElements,
+      ...notConvertedImage,
     ];
 
     test.for(italicTestCases)('$description', ({ input, output }) => {
@@ -764,6 +770,7 @@ describe('converter', () => {
       ...notConvertedItalic,
       ...notConvertedBold,
       ...notConvertedEscapedElements,
+      ...notConvertedImage,
     ];
 
     test.for(boldItalicTestCases)('$description', ({ input, output }) => {
@@ -802,6 +809,76 @@ describe('converter', () => {
 
     test.for(paragraphTestCases)('$description', ({ input, output }) => {
       expect(convertParagraphs(input)).toBe(output);
+    });
+  });
+
+  describe('convertImages', () => {
+    const imageTestCases = [
+      // Valid image with title
+      {
+        input:
+          '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg "octocat")',
+        output:
+          '<img src="https://myoctocat.com/assets/images/base-octocat.svg" alt="image of octocat" title="octocat">',
+        description: "Converts image with title element if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg "octocat") paragraph',
+        output:
+          'paragraph <img src="https://myoctocat.com/assets/images/base-octocat.svg" alt="image of octocat" title="octocat"> paragraph',
+        description:
+          "Converts image with title element if it's in the middle of paragraph",
+      },
+
+      // Valid image without title
+      {
+        input:
+          '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg)',
+        output:
+          '<img src="https://myoctocat.com/assets/images/base-octocat.svg" alt="image of octocat">',
+        description:
+          "Converts image without title element if it's on line alone",
+      },
+      {
+        input:
+          'paragraph ![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg) paragraph',
+        output:
+          'paragraph <img src="https://myoctocat.com/assets/images/base-octocat.svg" alt="image of octocat"> paragraph',
+        description:
+          "Converts image without title element if it's in the middle of paragraph",
+      },
+
+      // Invalid image
+      {
+        input:
+          '! [image of octocat] (https://myoctocat.com/assets/images/base-octocat.svg "octocat")',
+        output:
+          '! [image of octocat] (https://myoctocat.com/assets/images/base-octocat.svg "octocat")',
+        description:
+          'Does not convert image with title element if there is space around brackets',
+      },
+      {
+        input:
+          '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg"octocat")',
+        output:
+          '![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg"octocat")',
+        description:
+          'Does not convert image with title element if there is no space between source and title',
+      },
+
+      // Not converted elements
+      ...notConvertedHeadings,
+      ...notConvertedStrikethrough,
+      ...notConvertedItalic,
+      ...notConvertedBold,
+      ...notConvertedBoldItalic,
+      ...notConvertedEscapedElements,
+      ...notConvertedHyperlink,
+    ];
+
+    test.for(imageTestCases)('$description', ({ input, output }) => {
+      expect(convertImages(input)).toBe(output);
     });
   });
 });

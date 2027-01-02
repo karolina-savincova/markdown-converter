@@ -12,3 +12,4 @@ _This is italic text_
 paragraph
 paragraph **This is bold text inside paragraph** paragraph
 paragraph \*\*This is escaped bold text inside paragraph\*\* paragraph
+![image of octocat](https://myoctocat.com/assets/images/base-octocat.svg "octocat")
