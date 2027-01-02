@@ -44,7 +44,7 @@ export function convertHeadings(line: string): string {
  */
 export function convertHyperlinks(line: string): string {
   return line.replaceAll(
-    /(?<![\\])(\[)(.+?)(])(\()(.+?)(\))/g,
+    /(?<![!\\])(\[)(.+?)(\])(\()(.+?)(\))/g,
     '<a href="$5">$2</a>'
   );
 }
@@ -99,11 +99,28 @@ export function convertBoldItalics(line: string): string {
 }
 
 /**
+ * Converts a Markdown image into its corresponding HTML image element.
+ *
+ * @param {string} line - The string value to convert.
+ * @returns {string} The updated string if matched, or the original string if not.
+ */
+export function convertImages(line: string): string {
+  return line.replaceAll(
+    /(?<![\\])(?:!\[)(.+?)(?:\]\()([^"]+?)(?:(?:\s")(.+?)(?:"))?(?:\))/g,
+    (_match, alt: string, src: string, title?: string) => {
+      return title
+        ? `<img src="${src}" alt="${alt}" title="${title}">`
+        : `<img src="${src}" alt="${alt}">`;
+    }
+  );
+}
+
+/**
  * Converts a Markdown paragraph into its corresponding HTML paragraph element.
  *
  * @param {string} line - The string value to convert.
  * @returns {string} The updated string if matched, or the original string if not.
  */
 export function convertParagraphs(line: string): string {
-  return line.replaceAll(/^([^(<[~*_\r\n].+)/g, '<p>$1</p>');
+  return line.replaceAll(/^([^(<[!~*_\r\n].+)/g, '<p>$1</p>');
 }
