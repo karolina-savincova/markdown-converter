@@ -17,7 +17,8 @@
     "format:fix": "npx prettier --write .",
     "lint:check": "npx eslint .",
     "test": "npx vitest run --no-file-parallelism",
-    "test:coverage": "npx vitest run --no-file-parallelism --coverage"
+    "test:coverage": "npx vitest run --no-file-parallelism --coverage",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
